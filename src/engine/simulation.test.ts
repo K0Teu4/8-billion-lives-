@@ -57,4 +57,11 @@ describe("life simulation engine", () => {
     const broken = { ...scenarios[0], events: scenarios[0].events.map((event, index) => index === 0 ? { ...event, choices: [{ ...event.choices[0], nextEventId: "missing" }, ...event.choices.slice(1)] } : event) };
     expect(validateScenario(broken)).toContain('Choice "bus" points to missing event "missing".');
   });
+
+  it("rejects cyclic and unreachable story nodes", () => {
+    const cyclic = { ...scenarios[0], events: scenarios[0].events.map(event => event.id === "evening" ? { ...event, choices: event.choices.map(choice => ({ ...choice, nextEventId: "commute" })) } : event) };
+    const errors = validateScenario(cyclic);
+    expect(errors.some(error => error.includes("Branch cycle detected"))).toBe(true);
+    expect(errors.some(error => error.includes("unreachable"))).toBe(false);
+  });
 });
