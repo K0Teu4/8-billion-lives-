@@ -4,7 +4,7 @@ export const scenarios: LifeScenario[] = [
   {
     id: "marta-lisbon", name: { en: "Marta Silva", ru: "Марта Силва" }, age: 29,
     occupation: { en: "Hotel front-desk clerk", ru: "Администратор небольшого отеля" },
-    location: { en: "Lisbon", ru: "Лиссабон" }, country: { en: "Portugal", ru: "Португалия" }, initials: "MS",
+    location: { en: "Lisbon", ru: "Лиссабон" }, country: { en: "Portugal", ru: "Португалия" }, initials: "MS", currencySymbol: "€",
     introduction: {
       en: "A split shift, a rent payment due tomorrow, and a message she has not answered.",
       ru: "Разделённая смена, аренда завтра и сообщение, на которое она всё не отвечает."
@@ -71,7 +71,7 @@ export const scenarios: LifeScenario[] = [
   {
     id: "aarav-mumbai", name: { en: "Aarav Mehta", ru: "Аарав Мехта" }, age: 26,
     occupation: { en: "Junior quality analyst", ru: "Младший специалист по тестированию качества" },
-    location: { en: "Mumbai", ru: "Мумбаи" }, country: { en: "India", ru: "Индия" }, initials: "AM",
+    location: { en: "Mumbai", ru: "Мумбаи" }, country: { en: "India", ru: "Индия" }, initials: "AM", currencySymbol: "₹",
     introduction: { en: "A release is due today, his flatmate is moving out, and his family expects a call.", ru: "Сегодня релиз, сосед по квартире съезжает, а семья ждёт его звонка." },
     context: [
       { en: "Shares a rented flat with two colleagues", ru: "Снимает квартиру с двумя коллегами" },
@@ -130,7 +130,7 @@ export const scenarios: LifeScenario[] = [
   {
     id: "camila-recife", name: { en: "Camila Rocha", ru: "Камила Роша" }, age: 31,
     occupation: { en: "Freelance illustrator", ru: "Коммерческий иллюстратор на фрилансе" },
-    location: { en: "Recife", ru: "Ресифи" }, country: { en: "Brazil", ru: "Бразилия" }, initials: "CR",
+    location: { en: "Recife", ru: "Ресифи" }, country: { en: "Brazil", ru: "Бразилия" }, initials: "CR", currencySymbol: "R$",
     introduction: { en: "A client wants revisions, an invoice is overdue, and her younger brother needs a lift.", ru: "Клиент просит правки, оплата по счёту задерживается, а младшему брату нужна помощь с дорогой." },
     context: [
       { en: "Works from a small rented studio at home", ru: "Работает из небольшой домашней студии" },
