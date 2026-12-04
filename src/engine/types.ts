@@ -4,7 +4,7 @@ export type Choice = { id: string; label: LocalizedText; consequence: LocalizedT
 export type LifeEvent = { id: string; time: string; title: LocalizedText; narrative: LocalizedText; detail?: LocalizedText; choices: Choice[] };
 export type LifeScenario = {
   id: string; name: LocalizedText; age: number; occupation: LocalizedText; location: LocalizedText;
-  country: LocalizedText; initials: string; introduction: LocalizedText; context: LocalizedText[];
+  country: LocalizedText; initials: string; currencySymbol: string; introduction: LocalizedText; context: LocalizedText[];
   startEventId: string; moments: number; events: LifeEvent[]; initialState: LifeState;
 };
 export type SimulationSession = {
