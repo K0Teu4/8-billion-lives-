@@ -78,7 +78,7 @@ export const scenarios: LifeScenario[] = [
       { en: "Works on a small software product team", ru: "Работает в небольшой команде разработки продукта" },
       { en: "Sends part of his salary home when he can", ru: "По возможности отправляет часть зарплаты семье" }
     ],
-    startEventId: "train", moments: 5, initialState: { money: 118, energy: 72, timePressure: 34, trust: 48 },
+    startEventId: "train", moments: 6, initialState: { money: 118, energy: 72, timePressure: 34, trust: 48 },
     events: [
       { id: "train", time: "08:05", title: { en: "A platform full of people", ru: "Платформа, полная людей" },
         narrative: { en: "A local train arrives already crowded. Aarav has a review meeting at nine and a bug report he has not finished reading.", ru: "Приходит уже переполненная электричка. В девять у Аарава встреча по ревью, а отчёт об ошибке он ещё не дочитал." },
