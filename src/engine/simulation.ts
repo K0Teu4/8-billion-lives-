@@ -1,12 +1,50 @@
 import type { Choice, LifeScenario, SimulationSession } from "./types";
-export function startSimulation(scenario:LifeScenario):SimulationSession{return{scenario,currentEventId:scenario.startEventId,state:{...scenario.initialState},history:[],finished:false};}
-export function getCurrentEvent(session:SimulationSession){return session.scenario.events.find(e=>e.id===session.currentEventId)??null;}
-export function applyChoice(session:SimulationSession,choice:Choice):SimulationSession{
- if(session.finished)return session;
- const event=getCurrentEvent(session);
- if(!event||!event.choices.some(c=>c.id===choice.id))throw new Error("Choice does not belong to the current event.");
- const state={...session.state};
- for(const [key,delta] of Object.entries(choice.effects??{})){const metric=key as keyof typeof state;state[metric]=Math.min(metric==="money"?999:100,Math.max(0,state[metric]+(delta??0)));}
- const index=session.scenario.events.findIndex(e=>e.id===event.id),next=session.scenario.events[index+1]??null;
- return {...session,state,currentEventId:next?.id??event.id,finished:!next,history:[...session.history,{eventId:event.id,choiceId:choice.id,consequence:choice.consequence}]};
+
+export function startSimulation(scenario: LifeScenario): SimulationSession {
+  return { scenario, currentEventId: scenario.startEventId, state: { ...scenario.initialState }, history: [], finished: false };
+}
+
+export function getCurrentEvent(session: SimulationSession) {
+  return session.scenario.events.find(event => event.id === session.currentEventId) ?? null;
+}
+
+export function applyChoice(session: SimulationSession, submittedChoice: Choice): SimulationSession {
+  if (session.finished) return session;
+  const event = getCurrentEvent(session);
+  if (!event) throw new Error("Current event does not exist.");
+  const choice = event.choices.find(item => item.id === submittedChoice.id);
+  if (!choice) throw new Error("Choice does not belong to the current event.");
+
+  const state = { ...session.state };
+  for (const [key, delta] of Object.entries(choice.effects ?? {})) {
+    const metric = key as keyof typeof state;
+    const ceiling = metric === "money" ? 999 : 100;
+    state[metric] = Math.min(ceiling, Math.max(0, state[metric] + (delta ?? 0)));
+  }
+
+  const nextId = choice.nextEventId;
+  if (nextId !== null && !session.scenario.events.some(item => item.id === nextId)) {
+    throw new Error(`Next event "${nextId}" does not exist.`);
+  }
+  return {
+    ...session,
+    state,
+    currentEventId: nextId ?? event.id,
+    finished: nextId === null,
+    history: [...session.history, { eventId: event.id, choiceId: choice.id, consequence: choice.consequence }]
+  };
+}
+
+export function validateScenario(scenario: LifeScenario): string[] {
+  const errors: string[] = [];
+  const ids = new Set(scenario.events.map(event => event.id));
+  if (!ids.has(scenario.startEventId)) errors.push("Start event does not exist.");
+  if (ids.size !== scenario.events.length) errors.push("Event IDs must be unique.");
+  for (const event of scenario.events) {
+    if (event.choices.length < 2) errors.push(`Event "${event.id}" needs at least two choices.`);
+    for (const choice of event.choices) {
+      if (choice.nextEventId !== null && !ids.has(choice.nextEventId)) errors.push(`Choice "${choice.id}" points to missing event "${choice.nextEventId}".`);
+    }
+  }
+  return errors;
 }
