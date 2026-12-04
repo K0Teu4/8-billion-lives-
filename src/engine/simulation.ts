@@ -46,5 +46,20 @@ export function validateScenario(scenario: LifeScenario): string[] {
       if (choice.nextEventId !== null && !ids.has(choice.nextEventId)) errors.push(`Choice "${choice.id}" points to missing event "${choice.nextEventId}".`);
     }
   }
+
+  const visited = new Set<string>();
+  const visiting = new Set<string>();
+  const visit = (eventId: string) => {
+    if (visiting.has(eventId)) { errors.push(`Branch cycle detected at event "${eventId}".`); return; }
+    if (visited.has(eventId)) return;
+    const event = scenario.events.find(item => item.id === eventId);
+    if (!event) return;
+    visiting.add(eventId);
+    for (const choice of event.choices) if (choice.nextEventId) visit(choice.nextEventId);
+    visiting.delete(eventId);
+    visited.add(eventId);
+  };
+  if (ids.has(scenario.startEventId)) visit(scenario.startEventId);
+  for (const event of scenario.events) if (!visited.has(event.id)) errors.push(`Event "${event.id}" is unreachable from the start.`);
   return errors;
 }
