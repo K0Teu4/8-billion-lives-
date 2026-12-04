@@ -122,7 +122,7 @@ export default function App() {
           <button className="primary continue" disabled={!selected} onClick={choose}>{t.continue}<ArrowRight size={17}/></button>
         </article>
         <aside className="status-card"><div className="status-title">TODAY<span>● {t.live}</span></div>
-          <Metric label={t.money} value={"€" + session.state.money} percent={Math.min(100, session.state.money)}/>
+          <Metric label={t.money} value={scenario.currencySymbol + session.state.money} percent={Math.min(100, session.state.money)}/>
           <Metric label={t.energy} value={session.state.energy + "%"} percent={session.state.energy}/>
           <Metric label={t.pressure} value={session.state.timePressure + "%"} percent={session.state.timePressure} inverse/>
           <Metric label={t.trust} value={session.state.trust + "%"} percent={session.state.trust}/>
@@ -138,7 +138,7 @@ export default function App() {
       <h2>{tx(scenario.name, lang)}<br/><em>{tx(scenario.location, lang)}.</em></h2>
       <p>{t.ending}</p>
       <div className="ending-stats">
-        <Metric label={t.money} value={"€" + session.state.money} percent={Math.min(100, session.state.money)}/>
+        <Metric label={t.money} value={scenario.currencySymbol + session.state.money} percent={Math.min(100, session.state.money)}/>
         <Metric label={t.energy} value={session.state.energy + "%"} percent={session.state.energy}/>
         <Metric label={t.pressure} value={session.state.timePressure + "%"} percent={session.state.timePressure} inverse/>
         <Metric label={t.trust} value={session.state.trust + "%"} percent={session.state.trust}/>
